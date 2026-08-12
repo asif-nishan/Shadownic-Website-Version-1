@@ -1,0 +1,6 @@
+@extends('layouts.admin')
+@section('title',$label) @section('heading',$label)
+@section('content')
+<div class="admin-toolbar"><p>Manage published and draft {{ strtolower($label) }}.</p><a class="btn btn-primary" href="{{ route('admin.contents.create',$type) }}">+ Add Content</a></div>
+<div class="admin-panel table-wrap"><table><thead><tr><th>Title</th><th>Slug</th><th>Status</th><th>Order</th><th>Actions</th></tr></thead><tbody>@forelse($items as $item)<tr><td><strong>{{ $item->title }}</strong></td><td>{{ $item->slug }}</td><td><span class="status-pill {{ $item->is_published?'published':'draft' }}">{{ $item->is_published?'Published':'Draft' }}</span></td><td>{{ $item->sort_order }}</td><td class="row-actions"><a href="{{ route('admin.contents.edit',[$type,$item]) }}">Edit</a><form method="POST" action="{{ route('admin.contents.destroy',[$type,$item]) }}" onsubmit="return confirm('Delete this content?')">@csrf @method('DELETE')<button>Delete</button></form></td></tr>@empty<tr><td colspan="5">No content yet.</td></tr>@endforelse</tbody></table></div>
+@endsection

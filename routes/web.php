@@ -1,0 +1,46 @@
+<?php
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\CaseStudyController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\PortfolioController;
+use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\SolutionController;
+use Illuminate\Support\Facades\Route;
+Route::get('/',[PageController::class,'home'])->name('home');
+Route::get('/about-us',[PageController::class,'about'])->name('about');
+Route::get('/career',[PageController::class,'career'])->name('career');
+Route::get('/services',[ServiceController::class,'index'])->name('services.index');
+Route::get('/services/{service}',[ServiceController::class,'show'])->name('services.show');
+Route::get('/solutions',[SolutionController::class,'index'])->name('solutions.index');
+Route::get('/solutions/{solution}',[SolutionController::class,'show'])->name('solutions.show');
+Route::get('/portfolio',[PortfolioController::class,'index'])->name('portfolio.index');
+Route::get('/case-study-retail-pos-system',[CaseStudyController::class,'retailPos'])->name('case-study.retail-pos');
+Route::get('/case-study-courier-management',[CaseStudyController::class,'courierManagement'])->name('case-study.courier-management');
+Route::get('/case-study-ecommerce-platform',[CaseStudyController::class,'ecommercePlatform'])->name('case-study.ecommerce-platform');
+Route::get('/blog',[BlogController::class,'index'])->name('blog.index');
+Route::get('/blog/{post}',[BlogController::class,'show'])->name('blog.show');
+Route::get('/contact-us',[ContactController::class,'index'])->name('contact.index');
+Route::post('/contact-us',[ContactController::class,'store'])->name('contact.store');
+Route::get('/privacy-policy',[PageController::class,'privacyPolicy'])->name('privacy-policy');
+Route::get('/terms-conditions',[PageController::class,'termsConditions'])->name('terms-conditions');
+Route::prefix('admin')->group(function(){
+ Route::get('/login',[AuthController::class,'showLogin'])->name('admin.login');
+ Route::post('/login',[AuthController::class,'login'])->name('admin.login.submit');
+ Route::middleware('auth')->group(function(){
+  Route::post('/logout',[AuthController::class,'logout'])->name('admin.logout');
+  Route::get('/',[AdminController::class,'dashboard'])->name('admin.dashboard');
+  Route::get('/settings',[AdminController::class,'settings'])->name('admin.settings');
+  Route::post('/settings',[AdminController::class,'saveSettings'])->name('admin.settings.save');
+  Route::get('/pages/{page}',[AdminController::class,'page'])->name('admin.pages');
+  Route::post('/pages/{page}',[AdminController::class,'savePage'])->name('admin.pages.save');
+  Route::get('/content/{type}',[AdminController::class,'contents'])->name('admin.contents.index');
+  Route::get('/content/{type}/create',[AdminController::class,'create'])->name('admin.contents.create');
+  Route::post('/content/{type}',[AdminController::class,'store'])->name('admin.contents.store');
+  Route::get('/content/{type}/{content}/edit',[AdminController::class,'edit'])->name('admin.contents.edit');
+  Route::put('/content/{type}/{content}',[AdminController::class,'update'])->name('admin.contents.update');
+  Route::delete('/content/{type}/{content}',[AdminController::class,'destroy'])->name('admin.contents.destroy');
+ });
+});
