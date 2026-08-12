@@ -21,6 +21,21 @@
         <div class="grid-3 service-grid">
             @foreach($services as $slug=>$service)
             <article class="card service-card">
+                <div class="service-visual service-visual-{{ \Illuminate\Support\Str::slug($slug) }}" aria-hidden="true">
+                    <div class="service-visual-face service-visual-front">
+                        <div class="visual-orb"></div>
+                        <div class="visual-device">
+                            <div class="visual-screen"><span class="visual-screen-title">{{ $service['title'] }}</span><span class="visual-screen-line"></span><span class="visual-screen-line short"></span><span class="visual-screen-stat">LIVE</span></div>
+                            <div class="visual-base"></div>
+                        </div>
+                        <span class="visual-label">{{ $service['title'] }}</span>
+                    </div>
+                    <div class="service-visual-face service-visual-back">
+                        <span class="visual-back-kicker">BUILT FOR OPERATIONS</span>
+                        <strong>{{ !empty($service['features']) ? $service['features'][0] : 'Business-ready workflow' }}</strong>
+                        <span>{{ !empty($service['features']) ? $service['features'][1] ?? 'Centralized visibility' : 'Centralized visibility' }}</span>
+                    </div>
+                </div>
                 <div class="card-top"><span class="index">{{ sprintf('%02d',$loop->iteration) }}</span><span class="mini-arrow">↗</span></div>
                 <div class="project-label">Software Solution</div>
                 <h3>{{ $service['title'] }}</h3>

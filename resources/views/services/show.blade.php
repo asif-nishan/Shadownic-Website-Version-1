@@ -18,13 +18,31 @@
                 <a href="{{ route('services.index') }}" class="btn btn-outline">Explore All Services</a>
             </div>
         </div>
-        <div class="service-hero-panel">
+        <div class="service-hero-panel-wrap">
+            <div class="detail-3d-service service-visual-{{ \Illuminate\Support\Str::slug($slug ?? '') }}" aria-hidden="true">
+                <div class="service-visual-face service-visual-front">
+                    <div class="visual-orb"></div>
+                    <div class="visual-device">
+                        <div class="visual-screen"><span class="visual-screen-title">{{ $service['title'] }}</span><span class="visual-screen-line"></span><span class="visual-screen-line short"></span><span class="visual-screen-stat">SYSTEM ONLINE</span></div>
+                        <div class="visual-base"></div>
+                    </div>
+                    <span class="visual-label">Interactive solution preview</span>
+                </div>
+                <div class="service-visual-face service-visual-back">
+                    <span class="visual-back-kicker">SYSTEM CAPABILITIES</span>
+                    <strong>{{ !empty($service['features']) ? $service['features'][0] : 'Business workflow automation' }}</strong>
+                    <span>{{ !empty($service['features']) ? $service['features'][1] ?? 'Real-time visibility' : 'Real-time visibility' }}</span>
+                    <span>{{ !empty($service['features']) ? $service['features'][2] ?? 'Scalable architecture' : 'Scalable architecture' }}</span>
+                </div>
+            </div>
+            <div class="service-hero-panel">
             <span class="panel-label">BUSINESS OUTCOME</span>
             <strong>{{ $service['tagline'] }}</strong>
             <div class="panel-line"></div>
             <span class="panel-label">DELIVERY MODEL</span>
             <div class="panel-tags">
                 <span>Web Application</span><span>Cloud Ready</span><span>Customizable</span>
+            </div>
             </div>
         </div>
     </div>
@@ -38,6 +56,29 @@
                 <h2>Built to solve real operational challenges</h2>
             </div>
             <div class="rich-copy"><p>{{ $service['overview'] ?? $service['intro'] }}</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="service-intelligence">
+    <div class="wrap intelligence-grid">
+        <div class="intelligence-copy">
+            <span class="eyebrow">Solution Intelligence</span>
+            <h2>A complete operating layer, not just another software screen.</h2>
+            <p class="lede">{{ $service['title'] }} can be structured around the way your teams actually work — from daily transactions and approvals to reporting, monitoring and management decisions.</p>
+            <div class="intelligence-list">
+                <div><b>01</b><span><strong>Centralized workflows</strong><br>Bring repetitive operational tasks into one consistent process.</span></div>
+                <div><b>02</b><span><strong>Actionable visibility</strong><br>Turn operational activity into clear information for supervisors and management.</span></div>
+                <div><b>03</b><span><strong>Scalable foundation</strong><br>Start with essential functions and expand modules as requirements grow.</span></div>
+            </div>
+        </div>
+        <div class="architecture-3d" aria-hidden="true">
+            <div class="arch-stack">
+                <div class="arch-layer"><span>USER EXPERIENCE</span><span>WEB / MOBILE</span></div>
+                <div class="arch-layer"><span>BUSINESS LOGIC</span><span>WORKFLOWS</span></div>
+                <div class="arch-layer"><span>DATA &amp; REPORTING</span><span>INSIGHTS</span></div>
+                <div class="arch-layer"><span>INTEGRATION</span><span>APIs / DEVICES</span></div>
+            </div>
         </div>
     </div>
 </section>
@@ -58,6 +99,18 @@
     </div>
 </section>
 @endif
+
+<section class="section-soft tight">
+    <div class="wrap">
+        <div class="section-head center"><span class="eyebrow">At A Glance</span><h2>Designed around business performance</h2></div>
+        <div class="service-metrics">
+            <div class="metric-card"><strong>01</strong><span>Process automation</span></div>
+            <div class="metric-card"><strong>02</strong><span>Centralized information</span></div>
+            <div class="metric-card"><strong>03</strong><span>Real-time visibility</span></div>
+            <div class="metric-card"><strong>04</strong><span>Future-ready architecture</span></div>
+        </div>
+    </div>
+</section>
 
 @if(!empty($service['modules']) || !empty($service['integrations']))
 <section>
